@@ -1,4 +1,5 @@
-# Hormuz Exposure Index v4 — all analytical choices. No data values live here.
+# Hormuz Exposure Index — all analytical choices. No data values live here.
+version: v4.1
 
 baseline:
   year: 2025                 # pre-crisis baseline: calendar 2025 (annual nrg_ti_oil ends 2024)
@@ -51,3 +52,40 @@ validation:
   outcome_product: diesel     # Weekly Oil Bulletin automotive gas oil, prices without taxes
   window_start: "2026-03-01"
   window_end: "2026-06-30"
+  # v4.1 (POST-HOC, decided after seeing v4 results): % rises are confounded with the
+  # baseline price level, so the EUR rise is primary. v4 % results are kept as robustness.
+  primary_outcome: rise_avg_eur
+  secondary_outcome: rise_peak_eur
+  power: {alpha: 0.05, power: 0.80}
+
+# --- v4.1 exploratory (post-hoc) supply-route checks. Thresholds fixed before running. ---
+supply_routes:
+  russia_partner: RU
+  window_2026: ["2026-03", "2026-06"]       # months for ru_share_crude_2026_window
+  druzhba_min_ru_share_crude: 0.20          # druzhba_supplied: ru_share_crude_2025 >= this
+  non_seaborne_min_ru_share_crude: 0.50     # non_seaborne_or_domestic: ru_share >= this
+  non_seaborne_min_domestic_ratio: 0.50     #   OR domestic_crude_ratio >= this
+crude_supply:
+  siec: O4100_TOT
+  production: IPRD            # nrg_cb_oil: Indigenous production
+  refinery_intake: RI_OBS     # nrg_cb_oil: Refinery intake - observed
+
+# --- v4.1 price-regulation screening (data-driven flag, not proof). Fixed before running. ---
+price_regulation_screen:
+  min_flat_weeks: 4           # flag if >= this many weeks with exactly zero price change (Mar-Jun 2026)
+  min_comovement_corr: 0.50   # flag if Pearson corr(weekly change, leave-one-out EU median change) < this
+
+# Verified policy information, filled in by hand. Templates are deliberately empty.
+# type: cap | margin cap | formula price | crisis intervention | other
+price_regulation:
+  - {geo: HU, type: "", period: "", source_url: "", verified: false}
+  - {geo: HR, type: "", period: "", source_url: "", verified: false}
+  - {geo: SI, type: "", period: "", source_url: "", verified: false}
+  - {geo: RO, type: "", period: "", source_url: "", verified: false}
+  - {geo: SK, type: "", period: "", source_url: "", verified: false}
+  - {geo: EL, type: "", period: "", source_url: "", verified: false}
+  - {geo: BE, type: "", period: "", source_url: "", verified: false}
+  - {geo: LU, type: "", period: "", source_url: "", verified: false}
+
+outputs:
+  composite_rank_chart: false   # results/chart_composite_rank.png (v4 chart) only if true

@@ -1,4 +1,6 @@
-# Method — Hormuz Exposure Index v4
+# Method — Hormuz Exposure Index v4.1
+
+v4.1 changes are summarised in section 5, including the list of decisions made after seeing the data. v4.0 is preserved as git tag `v4.0`.
 
 **Research question.** Did pre-crisis exposure to Gulf oil supply predict which EU member states were hit hardest by the 2026 Strait of Hormuz closure (from 28 Feb 2026)?
 
@@ -22,7 +24,8 @@
 - Base = the last weekly price before 28 Feb 2026 (23 Feb 2026).
 - Peak = the highest weekly price between 1 Mar and 30 Jun 2026.
 - Average = the mean weekly price over the same window (18 weeks).
-- Rise = peak (or average) ÷ base − 1 (primary measure); the rise in €/1000 l is also reported.
+- **v4.1 primary outcome:** `rise_avg_eur` = average − base, in €/1000 l. **Secondary outcome:** `rise_peak_eur` = peak − base.
+- The v4 % measures (`rise_*_pct` = peak or average ÷ base − 1) are kept as robustness checks; see section 5 for why they were demoted.
 
 ## 2. Composite score and weighting
 
@@ -55,13 +58,22 @@ These weights are a judgement, set before the validation was run. **Equal-weight
 - A state with no imports of a product has zero Gulf exposure on it: share = 0 and draw rate = 0 in the composite. The `gulf_share_*` and `cover_days_*` columns stay blank and flagged, as agreed.
 - A component that is genuinely unknown (BG crude: 100% of partners unallocated; LT jet refinery output: confidential) is left out, and that state's composite is averaged over the components it has. The `flags` column records this.
 
-## 3. Validation
+## 3. Validation (v4.1)
 
-- **Test.** Spearman rank correlation between each predictor (the three composites and the eight components, plus total stock days as context) and the average and peak percentage rises. Every test run is in `results/validation.csv`, 44 in total, with n, ρ, the raw p-value and a Holm-adjusted p-value over all 44. No test was dropped.
-- **Primary specification.** Weighted composite vs average % rise, in the sample "EU27 excl. administered prices" (n = 26).
-- **Administered prices (rule added after seeing the data).** Malta's pre-tax diesel price has not changed in any week since June 2020, so its "rise" is 0 by construction. The rule excludes any state whose Bulletin price did not change in any week of 2025; it catches only Malta. Results including Malta are reported alongside.
-- **FX check.** Bulletin prices for the six non-euro states (CZ, DK, HU, PL, RO, SE) are in EUR, so currency moves enter their rises. The composites are also tested on the euro area only (n = 20).
-- **Interpretation.** With n ≤ 27 the analysis is descriptive. A nominal p < 0.05 among 44 tests is expected by chance about twice.
+- **Test.** Spearman rank correlation between each predictor (the three composites, the eight components and total stock days as context) and each outcome. All tests are in `results/validation.csv`, 100 with p-values plus 1 "not run". Each row has a family (primary / robustness / exploratory), role, n, statistic, value, raw p, **Holm-adjusted p across the full table**, minimum detectable |ρ| and a post-hoc flag. No test was dropped.
+- **Primary specification (post-hoc, see section 5).** Weighted composite vs `rise_avg_eur`, in the sample "EU27 excl. administered prices" (n = 26). Secondary: the same with `rise_peak_eur`.
+- **Robustness:**
+  - the v4 % rows, re-labelled; their values are identical to tag v4.0, which was checked for all 44;
+  - the equal-weight, Gulf-only and hub-adjusted composites;
+  - the Gulf components and total stock days;
+  - the sample including Malta;
+  - base price vs each outcome (the baseline-confound check);
+  - excluding states flagged by the price-regulation screen, and excluding states with verified price regulation (that row reads "not run" until an entry in `config.yaml` has `verified: true`).
+- **Exploratory:** the refining-ratio components, all euro-area-only tests and all supply-route tests (section 6).
+- **Administered prices (rule added after seeing the data).** Malta's pre-tax diesel price has not changed in any week since June 2020. The rule excludes any state whose Bulletin price did not change in any week of 2025; it catches only Malta. Results including Malta are reported alongside.
+- **FX.** Bulletin prices for the six non-euro states (CZ, DK, HU, PL, RO, SE) are in EUR, so currency moves enter their rises. The euro-area-only check (n = 20) is labelled exploratory in v4.1.
+- **Power.** The minimum detectable |ρ| at two-sided α = 0.05 and 80% power, using the Fisher z approximation tanh((z₀.₉₇₅ + z₀.₈₀)/√(n−3)), is **0.53 at n = 26 and 0.59 at n = 20** (`results/exploratory/power.csv`). Results are therefore worded as "no detectable association at this sample size", not as evidence of no effect.
+- **Interpretation.** Everything is descriptive. With 100 tests, about 5 nominal p < 0.05 are expected by chance.
 
 ## 4. Limitations
 
@@ -80,3 +92,57 @@ These weights are a judgement, set before the validation was run. **Equal-weight
    Shares are computed over the months available and flagged.
 8. **Price rise is one dimension of "hit hardest".** It doesn't capture physical shortages, rationing, retail tax changes, demand restraint or IEA stock releases. Pre-tax Bulletin prices are Monday reference prices.
 9. **Single snapshot, small n.** One baseline year, 26–27 observations and many ties at zero exposure. Weak correlations cannot be distinguished from no correlation.
+10. **The price-regulation screen is not evidence of regulation.** Low co-movement or flat weeks can have other causes, such as reporting practice or local market structure. Policy details are to be verified by hand in `config.yaml` (`price_regulation`, all `verified: false` at present).
+
+## 5. v4.1 changes
+
+1. **Primary outcome: € rise instead of % rise.** In the 26 market-priced states, the % rise is strongly correlated with the baseline price: Spearman(base_price, rise_avg_pct) = −0.56, p = 0.003; the same for rise_peak_pct. For the € rises the correlations are −0.11 (p = 0.61) and −0.02 (p = 0.92). A % rise on a common absolute increase is mechanically smaller where the starting price is higher. **This switch was made after seeing the v4 results.** On the € outcome, the primary result is weaker than the v4 % headline (ρ = 0.17 vs 0.29).
+2. **Exploratory supply-route variables** (section 6) and the **price-regulation screen**, both post-hoc.
+3. **Re-labelled families, Holm over the full revised table**, a power column and a `post_hoc` column.
+4. **Charts.** The default outputs are now:
+   - `chart_scatter_price_eur.png`;
+   - a half-page version, `chart_scatter_price_eur_note.png` (1600×1000 px, smallest font 19 px);
+   - an exploratory `chart_refining_eur.png`.
+   The v4 rank chart is produced only with `outputs.composite_rank_chart: true`, and the v4 % scatter only exists in tag v4.0.
+5. **Wording.** "Did not predict" is replaced by "no detectable association at this sample size", with the minimum detectable effect stated.
+
+**Decisions made after seeing the data (post-hoc):**
+- excluding Malta as an administered price (v4);
+- the Gulf-only composite variant (v4);
+- the € outcome as primary;
+- labelling the euro-area-only check and the refining components as exploratory;
+- the whole supply-route analysis (section 6), prompted by HU and SK having low rises in v4;
+- the price-regulation screen and its thresholds;
+- the choice of the eight states pre-filled as empty `price_regulation` templates (as instructed).
+
+Thresholds for the flags and the screen were written into `config.yaml` before their first computation and not changed afterwards.
+
+## 6. Exploratory supply-route variables (v4.1, post-hoc)
+
+Results are in `results/exploratory/` (`supply_routes.csv`, `price_regulation_screen.csv`, `mann_whitney_non_seaborne.csv`, `rank_regression.csv`, `EXPLORATORY.md`).
+
+| Variable | Definition | Source |
+|---|---|---|
+| `ru_share_crude_2025` | Crude imports from partner RU ÷ total crude imports, 2025, over months with a reported total. Blank if there are no crude imports or partners are ≥ 50% unallocated (BG) | `nrg_ti_oilm` |
+| `ru_share_crude_2026_window` | Same, for Mar–Jun 2026 (ES: 3 of 4 months) | `nrg_ti_oilm` |
+| `ru_share_diesel_2025` | Same, for gas oil/diesel (context only) | `nrg_ti_oilm` |
+| `domestic_crude_ratio` | Indigenous production (`IPRD`) ÷ refinery intake, observed (`RI_OBS`), crude, 2025. Undefined without refinery intake; BG's 2025 production is confidential | `nrg_cb_oil` (`IPRD` and `RI_OBS` verified against the API, 2026-11-27) |
+| `refining_surplus_diesel` | (Refinery output `TO_RPI_RO` − gross inland deliveries `GID_CAL`) ÷ `GID_CAL`, diesel, 2025 | `nrg_cb_oil` |
+
+**Flags** (`config.yaml: supply_routes`). In the Russian-share flags, states with no crude imports count as 0, and states with unknown partners (BG) are NA.
+- `druzhba_supplied` = Russian crude share ≥ 0.20. Catches HU and SK.
+- `non_seaborne_or_domestic` = Russian share ≥ 0.50 or domestic ratio ≥ 0.50. Catches HU, SK and DK.
+
+**Price-regulation screen** (`config.yaml: price_regulation_screen`), over the 18 weekly changes from 23 Feb to 29 Jun 2026:
+- flat weeks = weeks whose change is exactly 0;
+- co-movement = the Pearson correlation of a state's weekly changes with the leave-one-out median change of the other market-priced states.
+- `possible_price_regulation` if flat weeks ≥ 4 or co-movement < 0.50. Catches IE, HR, SI, SK, FI and MT.
+
+**Tests** (all exploratory):
+- the primary test excluding `druzhba_supplied`;
+- Spearman of each supply-route variable with both € outcomes;
+- Mann–Whitney U of `rise_avg_eur` by `non_seaborne_or_domestic` (BG excluded as unknown);
+- OLS on ranks: rank(`rise_avg_eur`) ~ rank(composite) + flag. Its coefficients are descriptive; n is too small for inference.
+
+All results are associations only and imply no causal claim.
+

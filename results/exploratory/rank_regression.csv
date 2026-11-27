@@ -1,0 +1,4 @@
+outcome,term,coef,se,t,p,n,dof,r2
+rank(rise_avg_eur),intercept,13.3129,3.11071,4.27971,0.000304686,25,22,0.200613
+rank(rise_avg_eur),composite_weighted,0.0630873,0.199232,0.316652,0.754493,25,22,0.200613
+rank(rise_avg_eur),non_seaborne_or_domestic,-9.44224,4.42024,-2.13614,0.0440436,25,22,0.200613

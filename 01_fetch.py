@@ -31,6 +31,10 @@ def main() -> None:
         # Refinery output and gross inland deliveries by product, annual.
         "nrg_cb_oil_refining_2024_2025.json": ("nrg_cb_oil", dict(
             geo=eu, nrg_bal=["TO_RPI_RO", "GID_CAL", "GID_OBS", "RI_OBS"], siec=prods, time=[y - 1, y])),
+        # v4.1: crude indigenous production and observed refinery intake (domestic_crude_ratio).
+        "nrg_cb_oil_crude_supply_2024_2025.json": ("nrg_cb_oil", dict(
+            geo=eu, nrg_bal=[c["crude_supply"]["production"], c["crude_supply"]["refinery_intake"]],
+            siec=c["crude_supply"]["siec"], time=[y - 1, y])),
     }
     print("Eurostat:")
     for fname, (code, filters) in requests_.items():

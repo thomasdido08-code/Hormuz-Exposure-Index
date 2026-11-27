@@ -33,5 +33,10 @@
     "file": "data/raw/Weekly_Oil_Bulletin_Prices_History.xlsx",
     "url": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
     "downloaded": "2026-11-26T20:27:03+00:00"
+  },
+  {
+    "file": "data/raw/nrg_cb_oil_crude_supply_2024_2025.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_oil?format=JSON&lang=EN&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&nrg_bal=IPRD&nrg_bal=RI_OBS&siec=O4100_TOT&time=2024&time=2025",
+    "downloaded": "2026-11-27T12:47:06+00:00"
   }
 ]

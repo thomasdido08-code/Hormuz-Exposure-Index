@@ -1,0 +1,3 @@
+group,n,median_rise_avg_eur,members,U,p_raw
+non_seaborne_or_domestic = 1,3,163.424,"HU,DK,SK",7,0.0269565
+non_seaborne_or_domestic = 0,22,329.323,"FR,IT,SI,ES,EL,RO,LV,BE,NL,DE,CY,AT,PL,SE,CZ,FI,EE,LU,PT,HR,IE,LT",7,0.0269565

@@ -1,8 +1,14 @@
-# Hormuz Exposure Index — v4 (product-level, validated)
+# Hormuz Exposure Index — v4.1 (product-level, validated)
 
 **Question:** Did pre-crisis exposure to Gulf oil supply predict which EU member states were hit hardest by the 2026 Strait of Hormuz closure (from 28 Feb 2026)?
 
-v4 rebuilds the index at **product level** (crude, diesel, kerosene-type jet fuel) on a **2025 baseline**. It adds product-specific emergency-stock cover and a refining buffer, then tests the index against the diesel price shock reported in the Weekly Oil Bulletin. v3 (crude plus all products as one aggregate, 2024, total stock days) is unchanged in `../hormuz-index/`.
+v4 rebuilt the index at **product level** (crude, diesel, kerosene-type jet fuel) on a **2025 baseline**, adding product-specific emergency-stock cover and a refining buffer, and tested it against the Weekly Oil Bulletin diesel price shock. **v4.1** changes the validation:
+- the primary outcome is now the € rise in pre-tax diesel prices, because % rises are confounded with the baseline price (a post-hoc decision; see METHOD.md section 5);
+- every test carries a family, a post-hoc flag and a Holm-adjusted p across the full table;
+- minimum detectable effects are reported;
+- it adds **exploratory** supply-route checks and a price-regulation screen, in `results/exploratory/`.
+
+**Versions:** v4.0 is preserved as git tag `v4.0`, and v4.1 is on branch `v4.1`. v3 (crude plus an all-products aggregate, 2024) is in `../hormuz-index/`.
 
 ## Run
 ```bash
@@ -16,23 +22,21 @@ Static PNG export uses kaleido, which needs Chrome/Chromium. If kaleido can't fi
 ## Scripts
 | Script | Does |
 |---|---|
-| `00_audit.py` | Phase 1 audit: verifies dataset codes, coverage, gaps → `data/processed/audit_results.json` (see `AUDIT.md`) |
+| `00_audit.py` | Phase 1 audit: dataset codes, coverage, gaps → `data/processed/audit_results.json` (see `AUDIT.md`) |
 | `01_fetch.py` | Downloads every raw input to `data/raw/` (never modified afterwards); logs URL and time |
 | `02_build_index.py` | Builds 2025 components and composites → `results/index.csv`, `data/processed/*.csv` |
-| `03_validate.py` | Weekly Oil Bulletin price rises and Spearman tests → `results/price_changes.csv`, `results/validation.csv` |
-| `04_charts.py` | `results/chart_composite_rank.png`, `results/chart_scatter_price.png` |
+| `03_validate.py` | Price rises, all tests (primary / robustness / exploratory), supply-route variables, price-regulation screen → `results/validation.csv`, `results/price_changes.csv`, `results/exploratory/*` |
+| `04_charts.py` | `results/chart_scatter_price_eur.png` (+ half-page `_note.png`), `results/chart_refining_eur.png` (exploratory); the v4 rank chart only with `outputs.composite_rank_chart: true` |
 
-All analytical choices (Gulf suppliers, products, weights, thresholds, crisis date, validation window) are in `config.yaml`.
+All analytical choices (Gulf suppliers, products, weights, thresholds, crisis date, validation window, flag thresholds, `price_regulation` entries) are in `config.yaml`. To record verified price regulation, fill in an entry and set `verified: true`; the "excluding verified regulation" test then runs automatically.
 
 ## Outputs
-- `results/index.csv`: one row per member state. Columns:
-  - components: Gulf shares, cover days, draw rates, refining ratios;
-  - composites: weighted, equal-weight, Gulf-only and hub-adjusted, each with its rank;
-  - Oman and ex-Oman shares; raw volumes; flags.
-- `results/validation.csv`: all 44 Spearman tests, with n, ρ, p and Holm-adjusted p.
-- `results/price_changes.csv`: base, peak and average pre-tax diesel price per member state.
-- `results/SUMMARY.md`: one-paragraph plain-English finding.
-- `METHOD.md` (variables, weighting, limitations), `SOURCES.md` (data log), `AUDIT.md` (data audit).
+- `results/SUMMARY.md`: plain-English finding (v4.1).
+- `results/validation.csv`: every test, with family, role, n, statistic, raw and Holm-adjusted p, minimum detectable |ρ| and the post-hoc flag.
+- `results/index.csv`: one row per member state, with components, composites, ranks and flags.
+- `results/price_changes.csv`: base, peak and average pre-tax diesel price, and € and % rises.
+- `results/exploratory/`: `EXPLORATORY.md`, `supply_routes.csv`, `price_regulation_screen.csv`, `mann_whitney_non_seaborne.csv`, `rank_regression.csv`, `power.csv`. All post-hoc.
+- `METHOD.md`, `SOURCES.md`, `AUDIT.md`.
 
 ## Headline
-Pre-crisis Gulf exposure did not measurably predict the size of member states' diesel price rises (weighted composite vs March–June average rise: Spearman ρ = 0.29, p = 0.15, n = 26). Details and caveats are in `results/SUMMARY.md` and `METHOD.md`.
+There is no detectable association at this sample size between pre-crisis Gulf exposure and the € rise in pre-tax diesel prices (Spearman ρ = 0.17, p = 0.40, n = 26; minimum detectable |ρ| ≈ 0.53). See `results/SUMMARY.md`.
