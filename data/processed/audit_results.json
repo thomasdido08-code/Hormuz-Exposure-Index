@@ -1,0 +1,895 @@
+{
+  "catalogue": {
+    "nrg_ti_oil": {
+      "title": "                        Oil and petroleum products imports - annual data",
+      "updated": "09.10.2026",
+      "start": "1990",
+      "end": "2024"
+    },
+    "nrg_ti_oilm": {
+      "title": "                        Oil and petroleum products imports - monthly data",
+      "updated": "26.11.2026",
+      "start": "2008-01",
+      "end": "2026-10"
+    },
+    "nrg_stk_oilm": {
+      "title": "                        Oil products stock levels - monthly data",
+      "updated": "26.11.2026",
+      "start": "2013-01",
+      "end": "2026-10"
+    },
+    "nrg_stk_oam": {
+      "title": "                        Oil stocks held abroad - monthly data",
+      "updated": "26.11.2026",
+      "start": "2013-01",
+      "end": "2026-10"
+    },
+    "nrg_stk_oem": {
+      "title": "                        Emergency oil stocks in days equivalent - monthly data",
+      "updated": "26.11.2026",
+      "start": "2013-01",
+      "end": "2026-10"
+    },
+    "nrg_cb_oil": {
+      "title": "                        Oil and petroleum products supply, transformation and consumption - annual data",
+      "updated": "09.10.2026",
+      "start": "1990",
+      "end": "2025"
+    },
+    "nrg_cb_oilm": {
+      "title": "                        Oil and petroleum products supply, transformation and consumption - monthly data",
+      "updated": "26.11.2026",
+      "start": "2008-01",
+      "end": "2026-10"
+    }
+  },
+  "a_imports": {
+    "gulf_partner_codes_present": [
+      "SA",
+      "IQ",
+      "KW",
+      "AE",
+      "QA",
+      "BH",
+      "OM",
+      "IR"
+    ],
+    "latest_month_overall": "2026-10",
+    "by_product": {
+      "crude": {
+        "siec": "O4100_TOT",
+        "countries_with_12_months_2025": 25,
+        "missing_months_2025": {
+          "HU": [
+            "2025-02"
+          ],
+          "FI": [
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08"
+          ]
+        },
+        "confidential_cells_2025": {
+          "FI/TOTAL": [
+            "2025-03",
+            "2025-04",
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "per_country": {
+          "BE": {
+            "total_kt_2025": 29485.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.029,
+            "gulf_share_incl_OM": 0.03
+          },
+          "BG": {
+            "total_kt_2025": 4836.9,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 1.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "CZ": {
+            "total_kt_2025": 6857.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.106
+          },
+          "DK": {
+            "total_kt_2025": 5251.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "DE": {
+            "total_kt_2025": 80313.8,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.087,
+            "gulf_share_incl_OM": 0.063
+          },
+          "EE": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "IE": {
+            "total_kt_2025": 2958.2,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "EL": {
+            "total_kt_2025": 21018.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.007,
+            "gulf_share_incl_OM": 0.436
+          },
+          "ES": {
+            "total_kt_2025": 61422.8,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.107
+          },
+          "FR": {
+            "total_kt_2025": 45636.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.01,
+            "gulf_share_incl_OM": 0.101
+          },
+          "HR": {
+            "total_kt_2025": 2591.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "IT": {
+            "total_kt_2025": 54745.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.004,
+            "gulf_share_incl_OM": 0.124
+          },
+          "CY": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "LV": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "LT": {
+            "total_kt_2025": 9387.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.469
+          },
+          "LU": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "HU": {
+            "total_kt_2025": 4203.3,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "MT": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "NL": {
+            "total_kt_2025": 52451.9,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.065,
+            "gulf_share_incl_OM": 0.091
+          },
+          "AT": {
+            "total_kt_2025": 8268.8,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.034,
+            "gulf_share_incl_OM": 0.16
+          },
+          "PL": {
+            "total_kt_2025": 25194.4,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.024,
+            "gulf_share_incl_OM": 0.474
+          },
+          "PT": {
+            "total_kt_2025": 8724.6,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "RO": {
+            "total_kt_2025": 8885.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.005
+          },
+          "SI": {
+            "total_kt_2025": 0.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": null,
+            "gulf_share_incl_OM": null
+          },
+          "SK": {
+            "total_kt_2025": 5960.2,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.076
+          },
+          "FI": {
+            "total_kt_2025": 1456.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.038,
+            "gulf_share_incl_OM": 0.0
+          },
+          "SE": {
+            "total_kt_2025": 16199.3,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          }
+        }
+      },
+      "gas oil/diesel": {
+        "siec": "O4671",
+        "countries_with_12_months_2025": 26,
+        "missing_months_2025": {
+          "HU": [
+            "2025-02"
+          ]
+        },
+        "confidential_cells_2025": {},
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "per_country": {
+          "BE": {
+            "total_kt_2025": 7430.1,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.089
+          },
+          "BG": {
+            "total_kt_2025": 898.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.003,
+            "gulf_share_incl_OM": 0.06
+          },
+          "CZ": {
+            "total_kt_2025": 3235.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "DK": {
+            "total_kt_2025": 2163.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.025,
+            "gulf_share_incl_OM": 0.0
+          },
+          "DE": {
+            "total_kt_2025": 14295.7,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.072
+          },
+          "EE": {
+            "total_kt_2025": 817.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "IE": {
+            "total_kt_2025": 2561.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "EL": {
+            "total_kt_2025": 1047.8,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.173
+          },
+          "ES": {
+            "total_kt_2025": 6575.3,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.034,
+            "gulf_share_incl_OM": 0.115
+          },
+          "FR": {
+            "total_kt_2025": 16083.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.037,
+            "gulf_share_incl_OM": 0.332
+          },
+          "HR": {
+            "total_kt_2025": 2020.3,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "IT": {
+            "total_kt_2025": 5227.8,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.571
+          },
+          "CY": {
+            "total_kt_2025": 947.7,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "LV": {
+            "total_kt_2025": 1117.1,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.007
+          },
+          "LT": {
+            "total_kt_2025": 344.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "LU": {
+            "total_kt_2025": 1149.6,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "HU": {
+            "total_kt_2025": 2941.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.114
+          },
+          "MT": {
+            "total_kt_2025": 1062.2,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.177
+          },
+          "NL": {
+            "total_kt_2025": 9871.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.018
+          },
+          "AT": {
+            "total_kt_2025": 3851.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "PL": {
+            "total_kt_2025": 7048.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "PT": {
+            "total_kt_2025": 1392.6,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "RO": {
+            "total_kt_2025": 2326.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.231
+          },
+          "SI": {
+            "total_kt_2025": 3122.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.082
+          },
+          "SK": {
+            "total_kt_2025": 1952.3,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "FI": {
+            "total_kt_2025": 1597.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.15
+          },
+          "SE": {
+            "total_kt_2025": 3479.7,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.035
+          }
+        }
+      },
+      "kerosene-type jet fuel": {
+        "siec": "O4661",
+        "countries_with_12_months_2025": 25,
+        "missing_months_2025": {
+          "HU": [
+            "2025-02"
+          ],
+          "FI": [
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08"
+          ]
+        },
+        "confidential_cells_2025": {
+          "FI/TOTAL": [
+            "2025-05",
+            "2025-06",
+            "2025-07",
+            "2025-08"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "per_country": {
+          "BE": {
+            "total_kt_2025": 1718.8,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.149
+          },
+          "BG": {
+            "total_kt_2025": 27.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "CZ": {
+            "total_kt_2025": 198.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "DK": {
+            "total_kt_2025": 835.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.001,
+            "gulf_share_incl_OM": 0.457
+          },
+          "DE": {
+            "total_kt_2025": 6149.3,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "EE": {
+            "total_kt_2025": 18.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "IE": {
+            "total_kt_2025": 1404.6,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "EL": {
+            "total_kt_2025": 327.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.526
+          },
+          "ES": {
+            "total_kt_2025": 2325.4,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.456
+          },
+          "FR": {
+            "total_kt_2025": 6219.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.001,
+            "gulf_share_incl_OM": 0.613
+          },
+          "HR": {
+            "total_kt_2025": 23.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.381
+          },
+          "IT": {
+            "total_kt_2025": 2593.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.189
+          },
+          "CY": {
+            "total_kt_2025": 349.4,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.222
+          },
+          "LV": {
+            "total_kt_2025": 150.7,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.013,
+            "gulf_share_incl_OM": 0.183
+          },
+          "LT": {
+            "total_kt_2025": 1.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "LU": {
+            "total_kt_2025": 593.4,
+            "partner_sum_minus_total": -0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "HU": {
+            "total_kt_2025": 228.9,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.012
+          },
+          "MT": {
+            "total_kt_2025": 193.7,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.033
+          },
+          "NL": {
+            "total_kt_2025": 4697.1,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.53
+          },
+          "AT": {
+            "total_kt_2025": 99.4,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "PL": {
+            "total_kt_2025": 48.7,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.097,
+            "gulf_share_incl_OM": 0.0
+          },
+          "PT": {
+            "total_kt_2025": 571.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.513
+          },
+          "RO": {
+            "total_kt_2025": 44.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "SI": {
+            "total_kt_2025": 491.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.301
+          },
+          "SK": {
+            "total_kt_2025": 4.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "FI": {
+            "total_kt_2025": 11.0,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.0
+          },
+          "SE": {
+            "total_kt_2025": 672.5,
+            "partner_sum_minus_total": 0.0,
+            "unallocated_share": 0.0,
+            "gulf_share_incl_OM": 0.137
+          }
+        }
+      }
+    }
+  },
+  "b_stocks": {
+    "stk_flows_used": [
+      "STKCL_EUE",
+      "STKCL_EUE_NAT",
+      "STKCL_EUE_ABR_EU_OTH_OA"
+    ],
+    "latest_month_overall": "2026-10",
+    "by_product": {
+      "O4100_TOT": {
+        "countries_with_12_months_2025": 26,
+        "missing_months_2025": {
+          "SE": [
+            "2025-12"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "dec_2025_kt": {
+          "BE": 2554.0,
+          "BG": 468.0,
+          "CZ": 935.0,
+          "DK": 156.0,
+          "DE": 12534.0,
+          "EE": 0.0,
+          "IE": 101.0,
+          "EL": 1086.0,
+          "ES": 3716.0,
+          "FR": 5415.0,
+          "HR": 416.0,
+          "IT": 3091.0,
+          "CY": 0.0,
+          "LV": 103.0,
+          "LT": 288.0,
+          "LU": 311.0,
+          "HU": 655.0,
+          "MT": 0.0,
+          "NL": 2484.0,
+          "AT": 896.0,
+          "PL": 4567.0,
+          "PT": 830.0,
+          "RO": 1240.0,
+          "SI": 0.0,
+          "SK": 580.0,
+          "FI": 815.0,
+          "SE": NaN
+        }
+      },
+      "O4671": {
+        "countries_with_12_months_2025": 26,
+        "missing_months_2025": {
+          "SE": [
+            "2025-12"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "dec_2025_kt": {
+          "BE": 1419.0,
+          "BG": 508.0,
+          "CZ": 811.0,
+          "DK": 700.0,
+          "DE": 5619.0,
+          "EE": 199.0,
+          "IE": 937.0,
+          "EL": 649.0,
+          "ES": 4917.0,
+          "FR": 8025.0,
+          "HR": 326.0,
+          "IT": 3117.0,
+          "CY": 253.0,
+          "LV": 291.0,
+          "LT": 282.0,
+          "LU": 204.0,
+          "HU": 514.0,
+          "MT": 33.0,
+          "NL": 1150.0,
+          "AT": 945.0,
+          "PL": 2594.0,
+          "PT": 869.0,
+          "RO": 534.0,
+          "SI": 434.0,
+          "SK": 154.0,
+          "FI": 1847.0,
+          "SE": NaN
+        }
+      },
+      "O4661": {
+        "countries_with_12_months_2025": 26,
+        "missing_months_2025": {
+          "SE": [
+            "2025-12"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "dec_2025_kt": {
+          "BE": 176.0,
+          "BG": 6.0,
+          "CZ": 47.0,
+          "DK": 136.0,
+          "DE": 1136.0,
+          "EE": 16.0,
+          "IE": 331.0,
+          "EL": 237.0,
+          "ES": 717.0,
+          "FR": 1167.0,
+          "HR": 5.0,
+          "IT": 596.0,
+          "CY": 46.0,
+          "LV": 8.0,
+          "LT": 17.0,
+          "LU": 79.0,
+          "HU": 13.0,
+          "MT": 11.0,
+          "NL": 167.0,
+          "AT": 46.0,
+          "PL": 55.0,
+          "PT": 88.0,
+          "RO": 12.0,
+          "SI": 0.0,
+          "SK": 11.0,
+          "FI": 32.0,
+          "SE": NaN
+        }
+      },
+      "O4000": {
+        "countries_with_12_months_2025": 26,
+        "missing_months_2025": {
+          "SE": [
+            "2025-12"
+          ]
+        },
+        "latest_month_min": "2026-08",
+        "latest_month_max": "2026-10",
+        "dec_2025_kt": {
+          "BE": 4294.0,
+          "BG": 1146.0,
+          "CZ": 2084.0,
+          "DK": 1239.0,
+          "DE": 20821.0,
+          "EE": 267.0,
+          "IE": 1660.0,
+          "EL": 3399.0,
+          "ES": 13299.0,
+          "FR": 16986.0,
+          "HR": 800.0,
+          "IT": 11318.0,
+          "CY": 518.0,
+          "LV": 421.0,
+          "LT": 652.0,
+          "LU": 646.0,
+          "HU": 1438.0,
+          "MT": 120.0,
+          "NL": 4345.0,
+          "AT": 2482.0,
+          "PL": 8059.0,
+          "PT": 2651.0,
+          "RO": 2175.0,
+          "SI": 565.0,
+          "SK": 843.0,
+          "FI": 3244.0,
+          "SE": NaN
+        }
+      }
+    },
+    "status_flags": [],
+    "total_days_2025_mean": {
+      "min": 74.8,
+      "min_geo": "DK",
+      "q1": 91.3,
+      "median": 93.5,
+      "q3": 98.3,
+      "max": 150.8,
+      "max_geo": "FI",
+      "latest_month_min": "2026-08",
+      "latest_month_max": "2026-10"
+    }
+  },
+  "c_refining": {
+    "eurostat_datasets_with_refin_in_title": {},
+    "nrg_cb_oil_2025_coverage": {
+      "O4100_TOT/GID_CAL": {
+        "present": 27,
+        "missing": []
+      },
+      "O4100_TOT/GID_OBS": {
+        "present": 26,
+        "missing": [
+          "HU"
+        ]
+      },
+      "O4100_TOT/RI_OBS": {
+        "present": 27,
+        "missing": []
+      },
+      "O4671/TO_RPI_RO": {
+        "present": 27,
+        "missing": []
+      },
+      "O4671/GID_CAL": {
+        "present": 27,
+        "missing": []
+      },
+      "O4671/GID_OBS": {
+        "present": 26,
+        "missing": [
+          "HU"
+        ]
+      },
+      "O4661/TO_RPI_RO": {
+        "present": 26,
+        "missing": [
+          "LT"
+        ]
+      },
+      "O4661/GID_CAL": {
+        "present": 27,
+        "missing": []
+      },
+      "O4661/GID_OBS": {
+        "present": 26,
+        "missing": [
+          "HU"
+        ]
+      }
+    },
+    "diesel_GID_OBS_below_half_of_GID_CAL": {
+      "CZ": {
+        "GID_OBS": 280.0,
+        "GID_CAL": 5546.0
+      },
+      "EE": {
+        "GID_OBS": 0.0,
+        "GID_CAL": 825.1
+      },
+      "SI": {
+        "GID_OBS": 0.0,
+        "GID_CAL": 1605.8
+      },
+      "SK": {
+        "GID_OBS": 0.0,
+        "GID_CAL": 2001.9
+      }
+    },
+    "confidential_cells": [
+      {
+        "geo": "LT",
+        "time": "2025",
+        "siec": "O4661",
+        "nrg_bal": "TO_RPI_RO"
+      }
+    ]
+  },
+  "d_wob": {
+    "history_link_on_page": true,
+    "sheets": [
+      "Prices with taxes",
+      "Prices wo taxes",
+      "Consumption",
+      "VAT",
+      "Excise duties",
+      "Excise duties - components",
+      "Other Indirect Taxes"
+    ],
+    "unit_row": "1000 l",
+    "first_week": "2005-01-03",
+    "last_week": "2026-11-23",
+    "weeks_since_2025": 99,
+    "week_spacing_days_since_2025": [
+      7
+    ],
+    "eu27_columns_present": 27,
+    "missing_values_since_2025": {},
+    "last_week_before_2026_02_28": "2026-02-23",
+    "weeks_mar_jun_2026": 18
+  }
+}

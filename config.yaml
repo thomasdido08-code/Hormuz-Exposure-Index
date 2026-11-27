@@ -1,0 +1,53 @@
+# Hormuz Exposure Index v4 — all analytical choices. No data values live here.
+
+baseline:
+  year: 2025                 # pre-crisis baseline: calendar 2025 (annual nrg_ti_oil ends 2024)
+crisis_start: "2026-02-28"   # Strait of Hormuz closure (research premise)
+
+eu27: [BE, BG, CZ, DK, DE, EE, IE, EL, ES, FR, HR, IT, CY, LV, LT, LU, HU, MT, NL, AT, PL, PT, RO, SI, SK, FI, SE]
+
+# Member states outside the euro area in 2026 (Eurostat reports an EA21 aggregate).
+# Used only for an FX robustness check: Weekly Oil Bulletin prices for these are in EUR,
+# so exchange-rate moves enter their price changes.
+non_euro: [CZ, DK, HU, PL, RO, SE]
+
+products:
+  crude:  O4100_TOT
+  diesel: O4671              # gas oil and diesel oil
+  jet:    O4661              # kerosene-type jet fuel
+
+gulf_suppliers: [SA, IQ, KW, AE, QA, BH, OM, IR]
+gulf_flagged: {OM: "per brief: part of Oman's exports do not transit the Strait; kept in the Gulf list, flagged, and also reported excluded (variant columns *_ex_om)"}
+
+partner_aggregates: [EU27_2020, EU28]       # duplicate member-state rows; excluded from sums
+unallocated_partners: [NSP, EX_YU_OTH, EX_SU_OTH, EUR_OTH, AFR_OTH, AME_OTH, AME_LAT, ASI_NME, ASI_NME_OTH, ASI_OTH]  # regional groupings, not single suppliers
+thresholds:
+  unallocated_warn: 0.05      # flag share as lower bound above this
+  unallocated_max: 0.50       # leave share blank at or above this
+
+stocks:
+  flow: STKCL_EUE             # EU emergency closing stock, incl. stocks held abroad under agreement
+  abroad_flow: STKCL_EUE_ABR_EU_OTH_OA
+
+refining:
+  output: TO_RPI_RO           # refinery output (throughput, not capacity)
+  consumption: GID_CAL        # gross inland deliveries, calculated (GID_OBS implausible for CZ/EE/SI/SK)
+  products: [diesel, jet]
+
+# Composite. Each component is oriented so higher = more exposed, then converted to a
+# percentile rank across member states (0-1). Weights sum to 1.
+composite:
+  components:
+    gulf_share_crude:      {weight: 0.15, direction: +1}
+    gulf_share_diesel:     {weight: 0.25, direction: +1}
+    gulf_share_jet:        {weight: 0.10, direction: +1}
+    gulf_draw_rate_crude:  {weight: 0.05, direction: +1}
+    gulf_draw_rate_diesel: {weight: 0.15, direction: +1}
+    gulf_draw_rate_jet:    {weight: 0.05, direction: +1}
+    refining_ratio_diesel: {weight: 0.20, direction: -1}
+    refining_ratio_jet:    {weight: 0.05, direction: -1}
+
+validation:
+  outcome_product: diesel     # Weekly Oil Bulletin automotive gas oil, prices without taxes
+  window_start: "2026-03-01"
+  window_end: "2026-06-30"

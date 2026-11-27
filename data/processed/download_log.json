@@ -1,0 +1,37 @@
+[
+  {
+    "file": "data/raw/eurostat_toc.txt",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/catalogue/toc/txt?lang=EN",
+    "downloaded": "2026-11-26T20:26:53+00:00"
+  },
+  {
+    "file": "data/raw/nrg_ti_oilm_2025_2026.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_ti_oilm?format=JSON&lang=EN&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&siec=O4100_TOT&siec=O4671&siec=O4661&sinceTimePeriod=2025-01",
+    "downloaded": "2026-11-26T20:26:57+00:00"
+  },
+  {
+    "file": "data/raw/nrg_stk_oilm_2024_2026.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_oilm?format=JSON&lang=EN&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&stk_flow=STKCL_EUE&stk_flow=STKCL_EUE_NAT&stk_flow=STKCL_EUE_ABR_EU_OTH_OA&siec=O4100_TOT&siec=O4671&siec=O4661&siec=O4000&sinceTimePeriod=2024-01",
+    "downloaded": "2026-11-26T20:27:00+00:00"
+  },
+  {
+    "file": "data/raw/nrg_stk_oem_2024_2026.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_stk_oem?format=JSON&lang=EN&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&stk_flow=STK_EUE_DIR&unit=NR&sinceTimePeriod=2024-01",
+    "downloaded": "2026-11-26T20:27:00+00:00"
+  },
+  {
+    "file": "data/raw/nrg_cb_oil_refining_2024_2025.json",
+    "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_cb_oil?format=JSON&lang=EN&geo=BE&geo=BG&geo=CZ&geo=DK&geo=DE&geo=EE&geo=IE&geo=EL&geo=ES&geo=FR&geo=HR&geo=IT&geo=CY&geo=LV&geo=LT&geo=LU&geo=HU&geo=MT&geo=NL&geo=AT&geo=PL&geo=PT&geo=RO&geo=SI&geo=SK&geo=FI&geo=SE&nrg_bal=TO_RPI_RO&nrg_bal=GID_CAL&nrg_bal=GID_OBS&nrg_bal=RI_OBS&siec=O4100_TOT&siec=O4671&siec=O4661&time=2024&time=2025",
+    "downloaded": "2026-11-26T20:27:01+00:00"
+  },
+  {
+    "file": "data/raw/wob_page.html",
+    "url": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+    "downloaded": "2026-11-26T20:27:02+00:00"
+  },
+  {
+    "file": "data/raw/Weekly_Oil_Bulletin_Prices_History.xlsx",
+    "url": "https://energy.ec.europa.eu/document/download/906e60ca-8b6a-44e7-8589-652854d2fd3f_en?filename=Weekly_Oil_Bulletin_Prices_History_maticni_4web.xlsx",
+    "downloaded": "2026-11-26T20:27:03+00:00"
+  }
+]
