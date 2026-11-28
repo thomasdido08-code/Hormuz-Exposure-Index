@@ -77,11 +77,11 @@ def place_labels(px, py, codes, w, h, widths, r=8, lh=15):
     return out
 
 
-def scatter(d, xcol, ycol, xr, yr, st, title, subtitle, footer, corner, xtitle, ytitle, xfmt="{:.1f}"):
+def scatter(d, xcol, ycol, xr, yr, st, title, subtitle, footer, corner, xtitle, ytitle, xfmt="{:.1f}", dagger=True):
     pw, ph = st["w"] - st["m"]["l"] - st["m"]["r"], st["h"] - st["m"]["t"] - st["m"]["b"]
     px = ((d[xcol] - xr[0]) / (xr[1] - xr[0]) * pw).values
     py = ((d[ycol] - yr[0]) / (yr[1] - yr[0]) * ph).values
-    text = [g + ("†" if f else "") for g, f in zip(d.index, d.possible_price_regulation)]
+    text = [g + ("†" if (f and dagger) else "") for g, f in zip(d.index, d.possible_price_regulation)]
     r = st["marker"] / 2 + 2
     corner_box = (pw - len(corner) * st["label"] * 0.5, 0, pw, st["label"] * 1.6)
     pos = place_labels(px, py, text, pw, ph, [len(t) * st["label"] * 0.62 + 4 for t in text], r=r,
@@ -147,7 +147,6 @@ def main() -> None:
     def footer(short: bool) -> str:
         if short:
             return (f"Filled = euro area, hollow = non-euro (EUR prices incl. FX). Square = Druzhba-supplied ({dz}).<br>"
-                    "† = possible price regulation (screening flag, unverified).<br>"
                     f"Excluded: {', '.join(excluded)} (administered price). Outcome switched from % to € after seeing "
                     "the v4 results (post-hoc).<br>" + src)
         return (f"Markers: filled = euro area, hollow = non-euro (EUR prices include FX moves);<br>square = Druzhba-supplied "
@@ -164,7 +163,7 @@ def main() -> None:
                       "Pre-crisis Gulf exposure vs the 2026 diesel price rise (€)",
                       "EU member states. No detectable association at this sample size.",
                       footer(short), corner, "Pre-crisis composite exposure score (weighted, 0–100)",
-                      "Pre-tax diesel rise, € per 1000 l (Mar–Jun 2026 avg vs 23 Feb)")
+                      "Pre-tax diesel rise, € per 1000 l (Mar–Jun 2026 avg vs 23 Feb)", dagger=not short)
         fig.write_image(RESULTS / name, scale=st["scale"])
 
     rr = val[(val.predictor == "refining_ratio_diesel") & (val.outcome == po) & (val["sample"] == mkt)].iloc[0]

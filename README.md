@@ -1,4 +1,18 @@
-# Hormuz Exposure Index — v4.1 (product-level, validated)
+# Hormuz Exposure Index (v4.1)
+
+**Did pre-crisis dependence on Gulf oil predict which EU member states paid most when the Strait of Hormuz closed on 28 February 2026?**
+
+**Short answer:** no detectable association at this sample size. The composite exposure score against the € rise in pre-tax diesel prices (March–June 2026 vs 23 February) gives Spearman ρ = 0.17, p = 0.40, n = 26. Only |ρ| ≥ 0.53 is reliably detectable. Slovakia and Hungary, both mainly supplied by Russian pipeline crude, are clear low outliers.
+
+- One-page research note: [`docs/hormuz_note.pdf`](docs/hormuz_note.pdf)
+- Plain-English summary: [`results/SUMMARY.md`](results/SUMMARY.md)
+- Method and every analytical decision, including post-hoc ones: [`METHOD.md`](METHOD.md)
+
+Author: Thomas Di Domenico (Sciences Po Nancy / LUISS).
+
+---
+
+## Details
 
 **Question:** Did pre-crisis exposure to Gulf oil supply predict which EU member states were hit hardest by the 2026 Strait of Hormuz closure (from 28 Feb 2026)?
 
@@ -8,7 +22,7 @@ v4 rebuilt the index at **product level** (crude, diesel, kerosene-type jet fuel
 - minimum detectable effects are reported;
 - it adds **exploratory** supply-route checks and a price-regulation screen, in `results/exploratory/`.
 
-**Versions:** v4.0 is preserved as git tag `v4.0`, and v4.1 is on branch `v4.1`. v3 (crude plus an all-products aggregate, 2024) is in `../hormuz-index/`.
+**Versions:** v4.0 is preserved as git tag `v4.0`, and v4.1 is on branch `v4.1`. An earlier v3 (crude plus an all-products aggregate, 2024 baseline) is not included in this repository.
 
 ## Run
 ```bash
